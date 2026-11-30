@@ -101,13 +101,21 @@ def main():
     print(f'token stream: {len(stream):,} tokens', flush=True)
 
     from model_minimind import MiniMindConfig, MiniMindForCausalLM
+    mc = MiniMindConfig(hidden_size=cfg['hidden'], num_hidden_layers=cfg['layers'],
+                        vocab_size=len(tok), flash_attn=(device == 'cuda'))
+    model = MiniMindForCausalLM(mc).to(device)
     if args.init:
-        model = MiniMindForCausalLM.from_pretrained(args.init).to(device)
-        print(f'init: weights loaded from {args.init}', flush=True)
-    else:
-        mc = MiniMindConfig(hidden_size=cfg['hidden'], num_hidden_layers=cfg['layers'],
-                            vocab_size=len(tok), flash_attn=(device == 'cuda'))
-        model = MiniMindForCausalLM(mc).to(device)
+        # Load weights via safetensors into the freshly built model.
+        # (from_pretrained loads in inference mode; its tensors then crash
+        # autograd with "Inference tensors cannot be saved for backward".)
+        import glob
+        from safetensors.torch import load_file
+        sd = {}
+        for shard in sorted(glob.glob(os.path.join(args.init, 'model*.safetensors'))):
+            sd.update(load_file(shard))
+        missing, unexpected = model.load_state_dict(sd, strict=False)
+        print(f'init: weights loaded from {args.init} '
+              f'(missing={len(missing)} unexpected={len(unexpected)})', flush=True)
     n_params = sum(p.numel() for p in model.parameters())
     print(f'params: {n_params/1e6:.1f}M', flush=True)
 
