@@ -1,9 +1,15 @@
-# MiniMind-FA — آزمایشگاه مینی‌مدل زبانی
+# fars.md — مدل زبانی کوچک فارسی، ساخته‌شده از ریشه
 
-Running and experimenting with **MiniMind** — a 64M-parameter language model trained
-entirely from scratch — on plain CPU hardware. This repo is a hands-on lab:
-understand the full LLM training pipeline at toy scale, then move toward a
-personal model adapted to its owner's own knowledge base and style.
+**fars.md** is a small Persian language model built entirely from scratch —
+Persian corpus, Persian tokenizer, pretraining and SFT — following the
+[jingyaogong/minimind](https://github.com/jingyaogong/minimind) method.
+Every stage is committed and released in this repo; see `ROADMAP.md` for the
+plan and `JOURNAL.md` for the from-zero progress log.
+
+This repo began as a lab running upstream **MiniMind** — a 64M-parameter
+language model trained entirely from scratch — on plain CPU hardware
+(`RESULTS.md` holds the real outputs), then moved on to building the
+Persian model itself.
 
 - Upstream project: [jingyaogong/minimind](https://github.com/jingyaogong/minimind) (Apache-2.0)
 - Model: `minimind-3` — 64M dense, 8 layers, d_model 768, 6,400-token vocab, 32K context
