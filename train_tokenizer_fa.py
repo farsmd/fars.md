@@ -76,7 +76,7 @@ def main():
         added_decoder[str(idx)] = {
             "content": t, "lstrip": False, "normalized": False, "rstrip": False,
             "single_word": False, "special": t in SPECIAL}
-    # chat template copied from upstream MiniMind tokenizer_config (Apache-2.0)
+    # قالب گفت‌وگو از tokenizer_config پروژهٔ مرجع MiniMind گرفته شده (Apache-2.0)
     upstream_cfg = json.load(open('upstream/model/tokenizer_config.json', encoding='utf-8')) \
         if os.path.exists('upstream/model/tokenizer_config.json') else {}
     config = {
