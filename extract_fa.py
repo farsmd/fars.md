@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Extract clean Persian text from a fawiki dump (.xml.bz2) -> fa_corpus.txt
-Streaming: bz2 + iterparse, keeps ns=0 articles, strips wiki markup,
-keeps only lines with enough Persian-script characters."""
+"""استخراج متن فارسی تمیز از دامپ ویکی‌پدیای فارسی (.xml.bz2) ← fa_corpus.txt
+به‌صورت جریانی: bz2 و iterparse؛ فقط مقاله‌های فضای نام اصلی نگه داشته می‌شوند،
+نشانه‌گذاری ویکی حذف می‌شود و فقط خطوطی با نویسه‌های فارسیِ کافی می‌مانند."""
 import bz2, re, sys
 import xml.etree.ElementTree as ET
 
