@@ -1,4 +1,4 @@
-# نقشهٔ راه — MiniMind فارسی، از ریشه
+# نقشهٔ راه — fars.md، مدل زبانی کوچک فارسی از ریشه
 
 ساخت یک مدل زبانی کوچک فارسی از صفر، با همان روش پروژهٔ متن‌باز
 [jingyaogong/minimind](https://github.com/jingyaogong/minimind):
