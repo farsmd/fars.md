@@ -10,6 +10,8 @@ Data: lines are tokenized once, packed into a uint16 stream with EOS between
 lines, then random fixed-length blocks are sampled each step.
 Outputs in --out: tokens.npy (cache), train.log lines on stdout,
 samples_before.txt, samples_after.txt, final/ (save_pretrained checkpoint).
+Continuation: --init runs/full1/final loads trained weights instead of
+random init (more steps of random-block sampling over the same stream).
 """
 import argparse, math, os, sys, time
 import numpy as np
@@ -75,6 +77,7 @@ def main():
     ap.add_argument('--steps', type=int, default=None)
     ap.add_argument('--lr', type=float, default=3e-4)
     ap.add_argument('--save-every', type=int, default=0, help='save a resumable snapshot every N steps (0=off; full mode defaults to 500)')
+    ap.add_argument('--init', default=None, help='load initial weights from this checkpoint dir instead of random init (continue training)')
     ap.add_argument('--threads', type=int, default=4)
     args = ap.parse_args()
 
@@ -98,9 +101,13 @@ def main():
     print(f'token stream: {len(stream):,} tokens', flush=True)
 
     from model_minimind import MiniMindConfig, MiniMindForCausalLM
-    mc = MiniMindConfig(hidden_size=cfg['hidden'], num_hidden_layers=cfg['layers'],
-                        vocab_size=len(tok), flash_attn=(device == 'cuda'))
-    model = MiniMindForCausalLM(mc).to(device)
+    if args.init:
+        model = MiniMindForCausalLM.from_pretrained(args.init).to(device)
+        print(f'init: weights loaded from {args.init}', flush=True)
+    else:
+        mc = MiniMindConfig(hidden_size=cfg['hidden'], num_hidden_layers=cfg['layers'],
+                            vocab_size=len(tok), flash_attn=(device == 'cuda'))
+        model = MiniMindForCausalLM(mc).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f'params: {n_params/1e6:.1f}M', flush=True)
 
