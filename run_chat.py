@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Run MiniMind-3 (64M) chat inference on CPU and print a small test set.
+"""اجرای گفت‌وگوی MiniMind-3 (۶۴M) روی CPU و چاپ یک مجموعه تست کوچک.
 
-Usage:
+استفاده:
     python run_chat.py --weights ./weights/minimind-3
 
-The weights folder is the transformers-format release of
-jingyaogong/minimind-3 (Hugging Face / ModelScope), loaded with
-trust_remote_code exactly like upstream eval_llm.py does.
+پوشهٔ وزن‌ها همان انتشار با قالب transformers از jingyaogong/minimind-3 است
+(Hugging Face / ModelScope) که مثل eval_llm.py خود پروژهٔ مرجع با
+trust_remote_code بارگذاری می‌شود.
 """
 import argparse, time, warnings
 warnings.filterwarnings('ignore')
