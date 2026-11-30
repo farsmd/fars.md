@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """fars.md — مرحلهٔ ۳: پیش‌آموزش مدل فارسی از وزن‌های تصادفی.
 
-Uses the upstream MiniMind model code (jingyaogong/minimind, Apache-2.0)
+Uses the MiniMind model engine, vendored into this repo under model/
+(originally from jingyaogong/minimind, Apache-2.0 — see model/NOTICE.md),
 with OUR Persian tokenizer (tokenizer-fa/, vocab 16,000) and OUR Persian
 corpus. One script, two modes:
   smoke (CPU, small config, minutes):  python3 train_pretrain_fa.py --mode smoke
@@ -17,8 +18,13 @@ import argparse, math, os, sys, time
 import numpy as np
 import torch
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'upstream', 'model'))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'upstream', 'model'))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# The engine is vendored in this repo under model/ (see model/NOTICE.md), so
+# no external clone is needed; it takes precedence. The upstream paths stay
+# only as a legacy fallback for old checkouts.
+sys.path.insert(0, os.path.join(_HERE, 'upstream', 'model'))
+sys.path.insert(0, os.path.join(_HERE, '..', 'upstream', 'model'))
+sys.path.insert(0, os.path.join(_HERE, 'model'))
 
 PROMPTS = ["تهران پایتخت ایران است و", "هوش مصنوعی", "در روزگاران قدیم، مردی"]
 
