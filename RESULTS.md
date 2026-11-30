@@ -1,34 +1,25 @@
-# Run results — minimind-3 on CPU
+# نتایج اجرا — minimind-3 روی CPU
 
-- Date: 2026-11-30
-- Hardware: shared cloud VM, 4 vCPU (1.5 cores effective), no GPU
-- Stack: PyTorch 2.15.0+cpu, transformers 5.24.1
-- Model: jingyaogong/minimind-3 — 63.9M parameters, weights 128 MB (safetensors)
-- Load + generation: ~8–10 s per answer (120 new tokens, sampling 0.85 / 0.95)
+- تاریخ: ۹ آذر ۱۴۰۵ (2026-11-30)
+- سخت‌افزار: ماشین ابری اشتراکی، ۴ پردازندهٔ مجازی (عملاً ۱٫۵ هسته)، بدون کارت گرافیک
+- نرم‌افزار: PyTorch 2.15.0+cpu و transformers 5.24.1
+- مدل: jingyaogong/minimind-3 — ۶۳٫۹ میلیون پارامتر، وزن‌ها ۱۲۸ مگابایت (safetensors)
+- بارگذاری و تولید: حدود ۸ تا ۱۰ ثانیه برای هر جواب (۱۲۰ توکن تازه، نمونه‌برداری ۰٫۸۵ / ۰٫۹۵)
 
-## Sample outputs (unedited)
+## نمونه خروجی‌ها (بدون ویرایش)
 
-**ZH — 你有什么特长？** Coherent, structured self-introduction in Chinese
-(the model's home turf — its training data is Chinese-first).
+**چینی — «你有什么特长؟»** معرفی منسجم و ساخت‌یافته به چینی؛ زبان اصلی دادهٔ آموزشی مدل همین است.
 
-**ZH — 解释什么是机器学习** A mostly-correct structured explanation of ML
-with headings and a supervised-learning section; some sentences drift.
+**چینی — «解释什么是机器学习»** توضیح عمدتاً درست و ساخت‌یافته از یادگیری ماشین، با تیترها و بخش یادگیری با نظارت؛ بعضی جمله‌ها از مسیر خارج می‌شوند.
 
-**EN — What is machine learning?** Understandable English, correct opening,
-then repetition ("subset of AI that involves training algorithms" twice)
-and a nonsense heading ("Modeling and Bag of Learning").
+**انگلیسی — «What is machine learning?»** شروع درست و قابل فهم، بعد تکرار (یک عبارت دوبار پشت سر هم) و یک تیتر بی‌معنی.
 
-**EN — Fibonacci function** Starts a correct iterative Python implementation
-with a proper docstring — code structure is right at this scale.
+**انگلیسی — تابع فیبوناچی** پیاده‌سازی تکرارشوندهٔ درست در پایتون را با توضیح مناسب شروع می‌کند؛ ساختار کد در این مقیاس درست است.
 
-**FA — هوش مصنوعی چیست؟** Gibberish: broken Arabic-script token salad.
+**فارسی — «هوش مصنوعی چیست؟»** بی‌معنی: توده‌ای از توکن‌های شکستهٔ خط عربی.
 
-**FA — سلام، تو کی هستی؟** Gibberish again.
+**فارسی — «سلام، تو کی هستی؟»** باز هم بی‌معنی.
 
-## Conclusion
+## نتیجه‌گیری
 
-The 6,400-token vocabulary is Chinese/English only, so Persian input falls
-apart at the tokenizer level — before the model even gets a chance. A Persian
-experiment therefore starts with training a Persian tokenizer and a mini
-pretrain, which is exactly what the upstream pipeline teaches. That is the
-next step on the roadmap.
+واژگان ۶٬۴۰۰ توکنی مدل فقط چینی و انگلیسی است، پس ورودی فارسی در همان سطح توکنایزر از هم می‌پاشد — پیش از آنکه خود مدل اصلاً فرصتی برای پاسخ داشته باشد. پس کار فارسی باید با آموزش یک توکنایزر فارسی و یک پیش‌آموزش از صفر شروع شود؛ دقیقاً همان مسیری که این پروژه از مرحلهٔ بعد دنبال می‌کند.
