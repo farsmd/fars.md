@@ -74,6 +74,7 @@ def main():
     ap.add_argument('--bsz', type=int, default=None)
     ap.add_argument('--steps', type=int, default=None)
     ap.add_argument('--lr', type=float, default=3e-4)
+    ap.add_argument('--save-every', type=int, default=0, help='save a resumable snapshot every N steps (0=off; full mode defaults to 500)')
     ap.add_argument('--threads', type=int, default=4)
     args = ap.parse_args()
 
@@ -81,6 +82,7 @@ def main():
         cfg = dict(lines=120_000, hidden=384, layers=8, seq=256, bsz=8, steps=250)
     else:
         cfg = dict(lines=0, hidden=768, layers=8, seq=512, bsz=16, steps=6000)
+    save_every = args.save_every or (500 if args.mode == 'full' else 0)
     for k, v in vars(args).items():
         if v is not None and k in cfg:
             cfg[k] = v
@@ -137,6 +139,11 @@ def main():
         if step % 10 == 0 or step == 1:
             print(f'step {step}/{cfg["steps"]} loss {np.mean(loss_hist[-10:]):.3f} '
                   f'({(time.time()-t0):.0f}s)', flush=True)
+        if save_every and step % save_every == 0 and step < cfg['steps']:
+            snap = os.path.join(args.out, 'latest')
+            model.save_pretrained(snap)
+            tok.save_pretrained(snap)
+            print(f'snapshot saved at step {step} -> {snap}', flush=True)
 
     final_dir = os.path.join(args.out, 'final')
     model.save_pretrained(final_dir)
