@@ -1,43 +1,32 @@
-# fars.md — مدل زبانی کوچک فارسی، ساخته‌شده از ریشه
+# fars.md — هوش مصنوعی فارسی: مدل زبانی کوچک فارسی، ساخته‌شده از ریشه
 
-**fars.md** is a small Persian language model built entirely from scratch —
-Persian corpus, Persian tokenizer, pretraining and SFT — following the
-[jingyaogong/minimind](https://github.com/jingyaogong/minimind) method.
-Every stage is committed and released in this repo; see `ROADMAP.md` for the
-plan and `JOURNAL.md` for the from-zero progress log.
+**fars.md** پروژهٔ ساخت یک مدل زبانی کوچک **فارسی** از صفر است — پیکرهٔ فارسی، توکنایزر فارسی، پیش‌آموزش و SFT — با روش پروژهٔ متن‌باز [jingyaogong/minimind](https://github.com/jingyaogong/minimind).
+هر مرحله در همین مخزن کامیت و ریلیز می‌شود؛ نقشهٔ راه در `ROADMAP.md` و دفتر ثبت پیشرفت از صفر در `JOURNAL.md` است.
 
-This repo began as a lab running upstream **MiniMind** — a 64M-parameter
-language model trained entirely from scratch — on plain CPU hardware
-(`RESULTS.md` holds the real outputs), then moved on to building the
-Persian model itself.
+این مخزن ابتدا با اجرای مدل اصلی MiniMind روی CPU شروع شد — مدلی ۶۴ میلیون پارامتری که کاملاً از صفر آموزش دیده و خروجی‌های واقعی‌اش در `RESULTS.md` آمده — و بعد به ساخت مدل فارسی رسید.
 
-- Upstream project: [jingyaogong/minimind](https://github.com/jingyaogong/minimind) (Apache-2.0)
-- Model: `minimind-3` — 64M dense, 8 layers, d_model 768, 6,400-token vocab, 32K context
-- This repo holds our own runner scripts, notes and experiment results only;
-  upstream code and weights stay in their own folders and are credited above.
+- پروژهٔ مرجع: [jingyaogong/minimind](https://github.com/jingyaogong/minimind) (مجوز Apache-2.0)
+- مدل مرجع: minimind-3 — ۶۴ میلیون پارامتر، ۸ لایه، بُعد مدل ۷۶۸، واژگان ۶٬۴۰۰ توکن، زمینهٔ ۳۲ هزار توکن
+- این مخزن اسکریپت‌ها، یادداشت‌ها و نتایج آزمایش‌های خود پروژه را نگه می‌دارد؛ کد و وزن‌های پروژهٔ مرجع در پوشه‌های خودشان می‌مانند و اعتبارشان بالا ذکر شده است.
 
-## Quick start (CPU inference)
+## اجرای سریع (استنتاج روی CPU)
 
 ```bash
-git clone https://github.com/jingyaogong/minimind upstream   # reference code
+git clone https://github.com/jingyaogong/minimind upstream   # کد مرجع
 python -m venv venv && ./venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
 ./venv/bin/pip install transformers huggingface_hub numpy
-# download the transformers-format weights into ./weights/minimind-3
+# وزن‌های با قالب transformers را در ./weights/minimind-3 بگذارید
 ./venv/bin/python run_chat.py --weights ./weights/minimind-3
 ```
 
-## Honest expectations
+## انتظار صادقانه
 
-A 64M model is a teaching model: it chats, but it hallucinates and its
-reasoning is weak. Its value here is the pipeline — tokenizer, pretraining,
-SFT, LoRA, DPO/RL — all readable and runnable end to end. A real personal
-clone needs a much larger base model plus fine-tuning on the knowledge base;
-this lab is step one of that road.
+مدلی در این اندازه، یک مدل آموزشی است: گفت‌وگو می‌کند، ولی توهم می‌زند و استدلالش ضعیف است. ارزش این پروژه در خط لولهٔ کامل آن برای زبان فارسی است — توکنایزر، پیش‌آموزش، SFT و بقیهٔ مراحل — همه خوانا و از ابتدا تا انتها قابل اجرا.
 
-## Roadmap
+## نقشهٔ راه
 
-- [x] Run minimind-3 chat inference on CPU
-- [ ] Try the Persian prompts and document the tokenizer's Persian behaviour
-- [ ] Train a Persian-capable tokenizer (upstream pipeline)
-- [ ] Mini pretrain + SFT run on a rented GPU (upstream mini datasets)
-- [ ] LoRA fine-tune on the owner's knowledge base (v1)
+- [x] اجرای گفت‌وگوی minimind-3 روی CPU و ثبت نتایج واقعی
+- [x] ساخت پیکرهٔ فارسی از ویکی‌پدیای فارسی (۱٬۳۰۶٬۷۹۴ مقاله)
+- [x] آموزش توکنایزر فارسی از صفر (واژگان ۱۶٬۰۰۰ توکن)
+- [ ] پیش‌آموزش اصلی روی GPU و ارزیابی آن (ریلیز v0.4.0)
+- [ ] SFT فارسی و ارزیابی نهایی (ریلیز v0.5.0)
